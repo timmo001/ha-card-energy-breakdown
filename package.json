@@ -33,7 +33,7 @@
     "@types/color": "4.2.1",
     "@types/hammerjs": "2.0.46",
     "oxlint": "1.96.0",
-    "oxlint-tsgolint": "7.0.2009",
+    "oxlint-tsgolint": "7.1.2000",
     "prettier": "3.10.3",
     "rolldown": "1.5.1",
     "rollup-plugin-serve": "3.0.2",
