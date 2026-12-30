@@ -1,6 +1,6 @@
 # Agent guide
 
-The Energy Breakdown Card: a Home Assistant Lovelace card that shows current energy use by area and entity. It's a Lit and TypeScript web component, bundled with rolldown into `dist/energy-breakdown-card.js`, and installed through HACS as a dashboard.
+The Energy Breakdown Card: a Home Assistant Lovelace card that shows current energy use by area and entity. It's a Lit and TypeScript web component, bundled with rolldown into `dist/energy-breakdown-card.js`, and installed through the Marketplace as a dashboard.
 
 ## Layout
 
@@ -21,7 +21,7 @@ The Energy Breakdown Card: a Home Assistant Lovelace card that shows current ene
 
 - `mise run check`: lint, format check and build. Run it before pushing.
 - `mise run lint`, `mise run format`, `mise run build` for one at a time.
-- CI runs `Lint` (Oxlint) and `Build`, and `HACS Validate`. The `Build` and `oxlint` checks are required on `main`.
+- CI runs `Lint` (Oxlint) and `Build`, and `Marketplace Validate`. The `Build` and `oxlint` checks are required on `main`.
 
 ## Changes
 

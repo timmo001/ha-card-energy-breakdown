@@ -17,23 +17,21 @@ A custom Home Assistant card for visualizing current energy usage with a breakdo
 
 ## Installation
 
-### HACS (Recommended)
+### Marketplace (Recommended)
 
-Since this card is not yet in the default HACS store, you need to add it as a custom repository:
+[![Open your Home Assistant instance and open a repository in the Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=timmo001&repository=ha-card-energy-breakdown&category=plugin)
 
-1. Open HACS in your Home Assistant instance
-2. Click the **3 dots** in the top right corner
-3. Select **"Custom repositories"**
-4. Add repository URL: `https://github.com/timmo001/ha-card-energy-breakdown`
-5. Select category: **Dashboard**
-6. Click **"ADD"**
-7. Find "Energy Breakdown Card" in the list and click **Download**
+1. Open the repository in the Marketplace with the button above, or add `https://github.com/timmo001/ha-card-energy-breakdown` as a custom repository of the type **Dashboard**
+2. Select **Install**
+3. Reload your browser
+
+The Marketplace adds the dashboard resource for you.
 
 ### Manual
 
-1. Download `energy-breakdown-card.js` from the latest release
-2. Place it in your `config/www` folder
-3. Add the resource in your Lovelace dashboard
+1. Download `energy-breakdown-card.js` from the [latest release](https://github.com/timmo001/ha-card-energy-breakdown/releases/latest)
+2. Put it in the `www` folder of your configuration
+3. Add `/local/energy-breakdown-card.js` as a dashboard resource of the type **JavaScript module**
 
 <!-- ha-marketplace:exclude-end -->
 
