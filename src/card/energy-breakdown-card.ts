@@ -1107,6 +1107,10 @@ export class EnergyBreakdownCard extends BaseElement implements LovelaceCard {
           overflow: visible;
         }
 
+        .auto-height .navigation-header {
+          top: var(--header-height, 56px);
+        }
+
         ha-list-item-base {
           font-size: var(--ha-font-size-l);
           line-height: var(--ha-line-height-condensed);
