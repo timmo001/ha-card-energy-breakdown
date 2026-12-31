@@ -607,9 +607,13 @@ export class EnergyBreakdownCard extends BaseElement implements LovelaceCard {
       this._energyDevices
     );
 
-    const gridRows = Number(
-      this._config.grid_options?.rows ?? this.getGridOptions().rows
-    );
+    const configuredRows =
+      this._config.grid_options?.rows ?? this.getGridOptions().rows;
+
+    const autoHeight = configuredRows === "auto";
+
+    // An automatic height has room for everything
+    const gridRows = autoHeight ? Infinity : Number(configuredRows);
 
     const _computeEntityBreakdown = memoizeOne(
       (
@@ -662,6 +666,7 @@ export class EnergyBreakdownCard extends BaseElement implements LovelaceCard {
       class=${classMap({
         "hide-background": this._cardOpacity === 0,
         translucent: this._cardOpacity < 100,
+        "auto-height": autoHeight,
       })}
     >
       ${
@@ -1069,6 +1074,18 @@ export class EnergyBreakdownCard extends BaseElement implements LovelaceCard {
           min-height: 0;
           overflow: auto;
           width: 100%;
+        }
+
+        .auto-height .heading {
+          line-height: var(--ha-line-height-condensed);
+        }
+
+        .auto-height .heading.breakdown-hidden {
+          padding-bottom: 12px;
+        }
+
+        .auto-height .breakdown {
+          overflow: visible;
         }
 
         ha-list-item-base {
