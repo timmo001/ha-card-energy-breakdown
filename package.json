@@ -1,6 +1,7 @@
 {
   "name": "ha-card-energy-breakdown",
   "version": "0.0.1",
+  "private": true,
   "type": "module",
   "description": "Home Assistant Energy Breakdown Card",
   "main": "src/card/energy-breakdown-card.js",
