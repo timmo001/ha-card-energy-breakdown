@@ -1,5 +1,5 @@
 import { css, CSSResultGroup, html, nothing, PropertyValues } from "lit";
-import { customElement, property, state } from "lit/decorators.js";
+import { customElement, property, query, state } from "lit/decorators.js";
 import { classMap } from "lit/directives/class-map.js";
 import { styleMap } from "lit/directives/style-map.js";
 import memoizeOne from "memoize-one";
@@ -202,6 +202,8 @@ export class EnergyBreakdownCard extends BaseElement implements LovelaceCard {
   @state() private _dayTotal: number | null = null;
 
   @state() private _energyDevices: DeviceConsumptionEnergyPreference[] = [];
+
+  @query("ha-card.auto-height") private _autoHeightCard?: HTMLElement | null;
 
   private _energyDevicesPromise?: Promise<DeviceConsumptionEnergyPreference[]>;
 
@@ -923,6 +925,7 @@ export class EnergyBreakdownCard extends BaseElement implements LovelaceCard {
       name: area.name,
     });
     this._currentView = "entities";
+    this._scrollBackToTop();
   }
 
   private _handleEntityClick(entity: Breakdown): void {
@@ -942,7 +945,18 @@ export class EnergyBreakdownCard extends BaseElement implements LovelaceCard {
     if (this._navigationStack.length > 0) {
       this._navigationStack.pop();
       this._currentView = "areas";
+      this._scrollBackToTop();
     }
+  }
+
+  // At an automatic height the card's height follows the list, which can leave
+  // it above the screen. Anywhere else the page stays put.
+  private _scrollBackToTop(): void {
+    void this.updateComplete.then(() => {
+      if (this._autoHeightCard && this.getBoundingClientRect().top < 0) {
+        this.scrollIntoView({ block: "start" });
+      }
+    });
   }
 
   static get styles(): CSSResultGroup {
@@ -951,6 +965,10 @@ export class EnergyBreakdownCard extends BaseElement implements LovelaceCard {
       cardStyle,
       haStyleScrollbar,
       css`
+        :host {
+          scroll-margin-top: calc(var(--header-height, 56px) + 8px);
+        }
+
         ha-card {
           height: 100%;
           display: flex;
