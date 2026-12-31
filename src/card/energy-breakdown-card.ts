@@ -958,6 +958,7 @@ export class EnergyBreakdownCard extends BaseElement implements LovelaceCard {
           align-items: center;
           justify-content: flex-start;
           gap: 8px;
+          overflow-x: clip;
         }
 
         ha-card.translucent {
